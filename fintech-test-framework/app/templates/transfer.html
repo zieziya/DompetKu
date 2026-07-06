@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Transfer - DompetKu{% endblock %}{% block body %}
+<div class="navbar"><a href="/dashboard" id="back-link" style="color:white;">&larr; Kembali</a><span>Transfer Saldo</span></div>
+<div class="container">
+<div class="balance-card"><div class="label">Saldo Saat Ini</div><div class="amount" id="balance-amount">Rp {{ "{:,}".format(user.balance) }}</div></div>
+{% if error %}<div class="error" id="error-message">{{ error }}</div>{% endif %}
+{% if success %}<div class="success" id="success-message">{{ success }}</div>{% endif %}
+<form method="POST" action="/transfer" id="transfer-form">
+<label for="target_email">Email Tujuan</label><input type="text" id="target_email" name="target_email" placeholder="email@tujuan.com">
+<label for="amount">Nominal Transfer</label><input type="number" id="amount" name="amount" placeholder="Contoh: 25000">
+<button type="submit" id="transfer-btn">Transfer Sekarang</button></form></div>{% endblock %}

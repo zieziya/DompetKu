@@ -1,0 +1,6 @@
+selenium==4.45.0
+pytest==9.1.1
+pytest-html==4.2.0
+pytest-rerunfailures==16.3
+chromedriver-py==141.0.7390.65
+flask==3.1.2

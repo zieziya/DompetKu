@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Riwayat - DompetKu{% endblock %}{% block body %}
+<div class="navbar"><a href="/dashboard" id="back-link" style="color:white;">&larr; Kembali</a><span>Riwayat Transaksi</span></div>
+<div class="container"><h1>Riwayat Transaksi</h1>
+<table id="history-table"><thead><tr><th>Waktu</th><th>Jenis</th><th>Nominal</th><th>Catatan</th></tr></thead><tbody>
+{% for tx in transactions %}<tr class="tx-row"><td>{{ tx.timestamp }}</td><td>{{ tx.type }}</td>
+<td class="{{ 'tx-in' if 'Masuk' in tx.type or tx.type == 'Top-Up' else 'tx-out' }}">Rp {{ "{:,}".format(tx.amount) }}</td>
+<td>{{ tx.note }}</td></tr>
+{% else %}<tr><td colspan="4" id="no-transactions">Belum ada transaksi</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

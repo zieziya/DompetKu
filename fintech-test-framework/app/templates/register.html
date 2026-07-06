@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Daftar - DompetKu{% endblock %}{% block body %}
+<div class="container"><h1>Daftar Akun Baru</h1>
+{% if error %}<div class="error" id="error-message">{{ error }}</div>{% endif %}
+<form method="POST" action="/register" id="register-form">
+<label for="name">Nama Lengkap</label><input type="text" id="name" name="name" placeholder="Nama Anda">
+<label for="email">Email</label><input type="text" id="email" name="email" placeholder="email@contoh.com">
+<label for="password">Password</label><input type="password" id="password" name="password" placeholder="Minimal 8 karakter">
+<button type="submit" id="register-btn">Daftar</button></form>
+<a href="/login" class="link" id="link-login">Sudah punya akun? Masuk di sini</a></div>{% endblock %}

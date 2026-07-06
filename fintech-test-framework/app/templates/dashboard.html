@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Dashboard - DompetKu{% endblock %}{% block body %}
+<div class="navbar"><span>DompetKu</span><div><span id="user-name">{{ user.name }}</span><a href="/logout" id="logout-link">Keluar</a></div></div>
+<div class="container">
+<div class="balance-card"><div class="label">Saldo Anda</div><div class="amount" id="balance-amount">Rp {{ "{:,}".format(user.balance) }}</div></div>
+<div class="menu-grid">
+<a href="/topup" class="menu-item" id="menu-topup">💰 Top-Up</a>
+<a href="/transfer" class="menu-item" id="menu-transfer">↗️ Transfer</a>
+<a href="/history" class="menu-item" id="menu-history">🧾 Riwayat</a>
+<a href="/dashboard" class="menu-item" id="menu-refresh">🔄 Refresh</a>
+</div></div>{% endblock %}
